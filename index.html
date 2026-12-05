@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agribalyse Explorer — impact carbone et nutrition des aliments</title>
+<meta name="description" content="Recherchez parmi près de 3 000 aliments : calories, macronutriments, empreinte carbone (Agribalyse 4.0) et EROI.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Agribalyse 4.0 × Ciqual 2025</p>
+    <h1>Que coûte au climat ce que l’on mange&nbsp;?</h1>
+    <p class="lede">Calories, macronutriments, empreinte carbone et rendement énergétique de <strong id="total">…</strong> aliments.</p>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Rechercher un aliment… (ex. « lentille », « boeuf hache », « fromage »)" autocomplete="off" autofocus>
+      <kbd>/</kbd>
+    </div>
+
+    <div class="filters">
+      <div class="chips" id="sources" role="group" aria-label="Sources"></div>
+      <select id="groupe" aria-label="Groupe d’aliments"><option value="">Tous les groupes</option></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <p id="count" aria-live="polite"></p>
+    <button id="export" class="ghost" type="button">Exporter en CSV</button>
+  </div>
+
+  <div class="table-card">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th data-k="nom" class="name">Nom</th>
+          <th data-k="kcal" class="num">kcal<small>pour 100 g</small></th>
+          <th data-k="prot" class="num">Protéines<small>g pour 100 g</small></th>
+          <th data-k="lip" class="num">Lipides<small>g pour 100 g</small></th>
+          <th data-k="glu" class="num">Glucides<small>g pour 100 g</small></th>
+          <th data-k="co2_kg" class="num">Kg CO₂e<small>pour 1 kg</small></th>
+          <th data-k="co2_100kcal" class="num">g CO₂e<small>pour 100 kcal</small></th>
+          <th data-k="eroi" class="num" title="Énergie alimentaire fournie ÷ énergie non renouvelable consommée">EROI<small>énergie rendue / investie</small></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden>Aucun aliment ne correspond à cette recherche.</p>
+    <button id="more" class="ghost" type="button" hidden>Afficher plus</button>
+  </div>
+
+  <section class="notes">
+    <h2>À propos des données</h2>
+    <dl>
+      <dt>Kg CO₂e pour 1 kg</dt>
+      <dd>Indicateur « Changement climatique » d’<a href="https://agribalyse.ademe.fr/" rel="noopener">Agribalyse 4.0</a> (ADEME / INRAE). Pour les produits alimentaires : du champ à l’assiette, chez le consommateur. Pour les produits agricoles : sortie de ferme.</dd>
+      <dt>kcal, protéines, lipides, glucides</dt>
+      <dd>Table de composition nutritionnelle <a href="https://doi.org/10.5281/zenodo.17550132" rel="noopener">Ciqual 2025</a> (ANSES), reliée par le code CIQUAL. Quand le code n’existe plus dans la version 2025, la valeur provient de Ciqual 2020 (marqué <span class="tag">2020</span>). Les valeurs « traces » ou « &lt; x » sont comptées comme 0. Quand Ciqual ne donne pas l’énergie, elle est estimée à partir des macronutriments (4 kcal/g de protéines et de glucides, 9 kcal/g de lipides, 2 kcal/g de fibres, 7 kcal/g d’alcool) et affichée en italique précédée de « ≈ ». Les produits agricoles bruts (sortie ferme) n’ont pas de données nutritionnelles.</dd>
+      <dt>g CO₂e pour 100 kcal</dt>
+      <dd>Kg CO₂e/kg × 10 000 ÷ kcal pour 100 g.</dd>
+      <dt>EROI</dt>
+      <dd><em>Energy Return On Investment</em> : énergie alimentaire contenue (kcal convertis en MJ) ÷ énergie non renouvelable consommée pour produire l’aliment (indicateur Agribalyse « Épuisement des ressources énergétiques », MJ/kg). Au-dessus de 1, l’aliment fournit plus d’énergie qu’il n’en a coûté.</dd>
+    </dl>
+    <p class="license">Données publiées sous Licence Ouverte Etalab. Ce site n’est pas affilié à l’ADEME ni à l’ANSES.</p>
+  </section>
+</main>
+
+<script src="data/aliments.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
